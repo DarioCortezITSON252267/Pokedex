@@ -15,6 +15,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import dario.cortez.pokedex.model.domain.Destination
+import dario.cortez.pokedex.viewmodel.AddPokemonViewModel
 import dario.cortez.pokedex.viewmodel.PokemonDetailViewModel
 import dario.cortez.pokedex.viewmodel.UserViewModel
 
@@ -22,6 +23,7 @@ import dario.cortez.pokedex.viewmodel.UserViewModel
 fun Navigation(
     userViewModel: UserViewModel,
     pokemonDetailViewModel: PokemonDetailViewModel,
+    addPokemonViewModel: AddPokemonViewModel,
     modifier: Modifier = Modifier
 ) {
     val navController = rememberNavController()
@@ -58,7 +60,8 @@ fun Navigation(
             navController = navController,
             innerPadding = innerPadding,
             userViewModel = userViewModel,
-            pokemonDetailViewModel = pokemonDetailViewModel
+            pokemonDetailViewModel = pokemonDetailViewModel,
+            addPokemonViewModel = addPokemonViewModel
         )
     }
 }

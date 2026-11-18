@@ -6,11 +6,13 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
+import dario.cortez.pokedex.screens.AddPokemonScreen
 import dario.cortez.pokedex.screens.LoginScreen
 import dario.cortez.pokedex.screens.MenuPokedexScreen
 import dario.cortez.pokedex.screens.PokemonDetailsScreen
 import dario.cortez.pokedex.screens.PokemonHuntScreen
 import dario.cortez.pokedex.screens.ProfileScreen
+import dario.cortez.pokedex.viewmodel.AddPokemonViewModel
 import dario.cortez.pokedex.viewmodel.PokemonDetailViewModel
 import dario.cortez.pokedex.viewmodel.UserViewModel
 
@@ -19,7 +21,8 @@ fun MyApp(
     navController: NavHostController,
     innerPadding: PaddingValues,
     userViewModel: UserViewModel,
-    pokemonDetailViewModel: PokemonDetailViewModel
+    pokemonDetailViewModel: PokemonDetailViewModel,
+    addPokemonViewModel: AddPokemonViewModel
 ) {
     NavHost(navController, startDestination = Login) {
         composable<Login> {
@@ -48,7 +51,8 @@ fun MyApp(
                 },
                 onCatchNew = { navController.navigate(PokemonHunt) },
                 onPokemonClick = { number -> navController.navigate(PokemonDetail(number)) },
-                onNavigateToProfile = { navController.navigate(Profile) { launchSingleTop = true } }
+                onNavigateToProfile = { navController.navigate(Profile) { launchSingleTop = true } },
+                onAddPokemon = { navController.navigate(AddPokemon) { launchSingleTop = true } }
             )
         }
         composable<PokemonDetail> { backStackEntry ->
@@ -61,6 +65,9 @@ fun MyApp(
         }
         composable<PokemonHunt> {
             PokemonHuntScreen(innerPadding = innerPadding)
+        }
+        composable<AddPokemon> {
+            AddPokemonScreen(innerPadding = innerPadding, addPokemonViewModel = addPokemonViewModel)
         }
         composable<Profile> {
             ProfileScreen(innerPadding = innerPadding, userViewModel = userViewModel)

@@ -16,3 +16,6 @@ object Profile
 
 @Serializable
 object Login
+
+@Serializable
+object AddPokemon

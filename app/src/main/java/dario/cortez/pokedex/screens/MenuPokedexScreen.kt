@@ -4,10 +4,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -38,7 +40,8 @@ fun MenuPokedexScreen(
     onLogout: () -> Unit = {},
     onCatchNew: () -> Unit = {},
     onPokemonClick: (Int) -> Unit = {},
-    onNavigateToProfile: () -> Unit = {}
+    onNavigateToProfile: () -> Unit = {},
+    onAddPokemon: () -> Unit = {}
 ) {
     Box(
         modifier = Modifier
@@ -46,11 +49,23 @@ fun MenuPokedexScreen(
             .padding(innerPadding)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            IconButton(onClick = onNavigateToProfile) {
-                Icon(
-                    painter = painterResource(R.drawable.baseline_account_circle_24),
-                    contentDescription = "Mi perfil"
-                )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(end = 10.dp)
+            ) {
+                IconButton(onClick = onNavigateToProfile) {
+                    Icon(
+                        painter = painterResource(R.drawable.baseline_account_circle_24),
+                        contentDescription = "Mi perfil"
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                // Lleva a la pantalla para agregar un pokemon a la base de datos
+                Button(onClick = onAddPokemon) {
+                    Text("+")
+                }
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
